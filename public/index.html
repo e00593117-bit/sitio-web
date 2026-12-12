@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nocturna +18: comunidad exclusiva para mayores de edad.">
+  <meta name="robots" content="index, follow">
+  <title>Nocturna +18 | Comunidad exclusiva</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07090f;--card:#111625;--line:#1e293b;--muted:#94a3b8;--text:#f8fafc;--accent:#8b5cf6;--pink:#ec4899}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 5%,#2e1065 0,transparent 32rem),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,440px)}.card{padding:clamp(24px,6vw,36px);background:rgba(17,22,37,.92);border:1px solid rgba(139,92,246,.3);border-radius:20px;box-shadow:0 24px 80px #0006}
+    .brand{font-size:1.75rem;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid #ec489966;border-radius:99px;background:#ec489926;color:#f9a8d4;font-size:.75rem;font-weight:700;vertical-align:middle}
+    h1{margin:18px 0 6px;font-size:1.45rem}p{color:var(--muted);margin:0 0 20px}.notice{padding:12px 14px;border:1px solid #8b5cf666;border-radius:12px;background:#8b5cf61a;color:#ddd6fe;font-size:.9rem;margin:18px 0}
+    label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:.85rem}input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#0a0e1a;color:var(--text);font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:1px}
+    button{width:100%;margin-top:14px;padding:12px 16px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--pink));color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{margin-top:9px;border:1px solid var(--line);background:#1b2238}.error{min-height:1.3em;margin:12px 0 0;color:#fca5a5;font-size:.9rem}.hidden{display:none!important}.welcome{text-align:center}.welcome .brand{display:block;margin-bottom:12px}footer{margin-top:16px;text-align:center;color:#64748b;font-size:.8rem}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" id="authSection" aria-labelledby="title">
+      <div><span class="brand">🌙 Nocturna</span><span class="badge">+18</span></div>
+      <h1 id="title">Tu espacio después de las doce</h1>
+      <p id="subtitle">Inicia sesión para entrar a la comunidad.</p>
+      <div class="notice">Comunidad exclusiva para mayores de 18 años. Al registrarte, confirma que tienes al menos 18 años.</div>
+      <form id="authForm">
+        <label for="loginId" id="userLabel">Usuario o correo electrónico</label>
+        <input id="loginId" name="loginId" autocomplete="username" required>
+        <div id="registerFields" class="hidden">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <label for="birthdate">Fecha de nacimiento</label>
+          <input id="birthdate" name="birthdate" type="date" autocomplete="bday">
+        </div>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
+        <button id="submitButton" type="submit">Entrar a Nocturna</button>
+      </form>
+      <button id="toggleButton" class="secondary" type="button">¿No tienes cuenta? Regístrate</button>
+    </section>
+    <section class="card welcome hidden" id="welcomeSection">
+      <span class="brand">🌙 Nocturna</span><span class="badge">+18</span>
+      <h1>¡Bienvenido, <span id="welcomeName"></span>!</h1>
+      <p>Tu sesión está iniciada. La interfaz de la comunidad requiere que el servidor esté configurado y disponible.</p>
+      <button id="logoutButton" class="secondary" type="button">Cerrar sesión</button>
+    </section>
+    <footer>Nocturna Verificada +18 · Comunidad exclusiva para mayores de edad</footer>
+  </main>
+  <script>
+    const form = document.getElementById('authForm');
+    const errorBox = document.getElementById('error');
+    const registerFields = document.getElementById('registerFields');
+    let isRegister = false;
+
+    function setLoggedIn(name) {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('welcomeSection').classList.remove('hidden');
+      document.getElementById('welcomeName').textContent = name;
+    }
+
+    const savedToken = localStorage.getItem('token');
+    const savedName = localStorage.getItem('username');
+    if (savedToken && savedName) setLoggedIn(savedName);
+
+    document.getElementById('toggleButton').addEventListener('click', () => {
+      isRegister = !isRegister;
+      registerFields.classList.toggle('hidden', !isRegister);
+      document.getElementById('subtitle').textContent = isRegister ? 'Crea tu cuenta (solo mayores de 18 años).' : 'Inicia sesión para entrar a la comunidad.';
+      document.getElementById('userLabel').textContent = isRegister ? 'Elige un nombre de usuario' : 'Usuario o correo electrónico';
+      document.getElementById('loginId').autocomplete = isRegister ? 'username' : 'username';
+      document.getElementById('submitButton').textContent = isRegister ? 'Verificar edad y registrarse' : 'Entrar a Nocturna';
+      document.getElementById('toggleButton').textContent = isRegister ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate';
+      document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
+      errorBox.textContent = '';
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.textContent = '';
+      const button = document.getElementById('submitButton');
+      button.disabled = true;
+      try {
+        const body = isRegister
+          ? { username: document.getElementById('loginId').value.trim(), email: document.getElementById('email').value.trim(), password: document.getElementById('password').value, birthdate: document.getElementById('birthdate').value }
+          : { loginId: document.getElementById('loginId').value.trim(), password: document.getElementById('password').value };
+        if (isRegister && (!body.email || !body.birthdate)) throw new Error('Completa el correo y la fecha de nacimiento.');
+        const response = await fetch(isRegister ? '/api/register' : '/api/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'No se pudo completar la solicitud.');
+        if (isRegister) {
+          errorBox.textContent = data.message || 'Registro completado. Ya puedes iniciar sesión.';
+          errorBox.style.color = '#86efac';
+          isRegister = false;
+          document.getElementById('toggleButton').click();
+        } else {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('username', data.username);
+          localStorage.setItem('is_admin', String(data.is_admin));
+          setLoggedIn(data.username);
+        }
+      } catch (error) {
+        errorBox.style.color = '#fca5a5';
+        errorBox.textContent = error.message || 'No se pudo conectar con el servidor.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutButton').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('username');
+      localStorage.removeItem('is_admin');
+      location.reload();
+    });
+  </script>
+</body>
+</html>
