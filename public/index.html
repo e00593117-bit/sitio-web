@@ -7,114 +7,241 @@
   <meta name="robots" content="index, follow">
   <title>Nocturna +18 | Comunidad exclusiva</title>
   <style>
-    :root{color-scheme:dark;--bg:#07090f;--card:#111625;--line:#1e293b;--muted:#94a3b8;--text:#f8fafc;--accent:#8b5cf6;--pink:#ec4899}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 5%,#2e1065 0,transparent 32rem),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-    main{width:min(100%,440px)}.card{padding:clamp(24px,6vw,36px);background:rgba(17,22,37,.92);border:1px solid rgba(139,92,246,.3);border-radius:20px;box-shadow:0 24px 80px #0006}
-    .brand{font-size:1.75rem;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid #ec489966;border-radius:99px;background:#ec489926;color:#f9a8d4;font-size:.75rem;font-weight:700;vertical-align:middle}
-    h1{margin:18px 0 6px;font-size:1.45rem}p{color:var(--muted);margin:0 0 20px}.notice{padding:12px 14px;border:1px solid #8b5cf666;border-radius:12px;background:#8b5cf61a;color:#ddd6fe;font-size:.9rem;margin:18px 0}
-    label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:.85rem}input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#0a0e1a;color:var(--text);font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:1px}
-    button{width:100%;margin-top:14px;padding:12px 16px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--pink));color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{margin-top:9px;border:1px solid var(--line);background:#1b2238}.error{min-height:1.3em;margin:12px 0 0;color:#fca5a5;font-size:.9rem}.hidden{display:none!important}.welcome{text-align:center}.welcome .brand{display:block;margin-bottom:12px}footer{margin-top:16px;text-align:center;color:#64748b;font-size:.8rem}
+    :root{color-scheme:dark;--bg:#07090f;--card:#111625;--hover:#1b2238;--input:#0a0e1a;--line:#1e293b;--muted:#94a3b8;--text:#f8fafc;--accent:#8b5cf6;--pink:#ec4899;--grad:linear-gradient(135deg,#8b5cf6,#ec4899)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--grad);font-weight:650}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--hover);border:1px solid var(--line)}.danger{background:#ef444422;color:#fca5a5;border:1px solid #ef444455}.hidden{display:none!important}.muted{color:var(--muted)}
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 85% 5%,#2e1065 0,transparent 34rem),var(--bg)}.auth-box{width:min(100%,430px);padding:30px;background:#111625ed;border:1px solid #8b5cf644;border-radius:20px;box-shadow:0 24px 80px #0006}.brand{font-size:1.65rem;font-weight:850;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid #ec489966;border-radius:99px;background:#ec489926;color:#f9a8d4;font-size:.75rem;font-weight:750;vertical-align:middle}.auth-box h1{margin:18px 0 4px;font-size:1.4rem}.auth-box p{color:var(--muted)}
+    label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:.86rem}input,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--input);color:var(--text)}input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}textarea{resize:vertical;min-height:90px}#authForm button,.full{width:100%;margin-top:12px}.error{min-height:1.4em;color:#fca5a5;font-size:.88rem;margin:10px 0 0}.notice{padding:11px 13px;border:1px solid #8b5cf666;border-radius:11px;background:#8b5cf61a;color:#ddd6fe;font-size:.87rem;margin:14px 0}
+    .layout{max-width:1260px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:22px;padding:0 16px}.sidebar{position:sticky;top:0;height:100vh;padding:22px 0;display:flex;flex-direction:column;justify-content:space-between}.brand-block{padding:0 14px 20px}.nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:3px 0;text-align:left;background:transparent;color:var(--muted);border-radius:12px}.nav-item:hover,.nav-item.active{background:var(--hover);color:var(--text)}.nav-item.active{box-shadow:inset 3px 0 var(--accent)}.main{min-height:100vh;padding:22px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line)}.right{position:sticky;top:0;height:100vh;padding:22px 0}.card{padding:17px;margin-bottom:15px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.card h2,.card h3{margin:0 0 12px}.title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.title-row h1{margin:0;font-size:1.35rem}.banner{padding:12px 15px;margin-bottom:14px;border:1px solid var(--accent);border-radius:11px;background:#8b5cf622;color:#ddd6fe}
+    .stories{display:flex;gap:14px;overflow:auto;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}.story{flex:0 0 68px;text-align:center;cursor:pointer}.ring{width:60px;height:60px;padding:3px;margin:auto;border-radius:50%;background:var(--grad)}.avatar{width:100%;height:100%;display:grid;place-items:center;border:3px solid var(--bg);border-radius:50%;background:var(--hover);font-weight:800}.story small{display:block;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);margin-top:5px}
+    .composer textarea{min-height:80px}.composer-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;padding:8px 11px;background:var(--hover);border:1px dashed var(--line);border-radius:9px;color:var(--muted);cursor:pointer;font-size:.86rem}.file-label input{display:none}.post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar-sm{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--grad);font-weight:750}.post-body{white-space:pre-wrap;overflow-wrap:anywhere}.post-media{width:100%;max-height:480px;object-fit:contain;background:#000;border-radius:11px;margin-top:10px}.empty{padding:20px;text-align:center;color:var(--muted)}.status{min-height:1.4em;color:var(--muted);font-size:.88rem}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.switch-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.switch-row input{width:19px;height:19px;accent-color:var(--accent)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:14px;text-align:center;border-radius:11px;background:var(--input);border:1px solid var(--line)}.stat strong{display:block;font-size:1.25rem}.list-item{padding:12px 0;border-bottom:1px solid var(--line)}.chat-box{height:320px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--input);border:1px solid var(--line);border-radius:11px}.msg{max-width:80%;padding:9px 12px;border-radius:13px;background:var(--hover);overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:var(--grad)}.search{display:flex;gap:8px;margin-bottom:14px}.search input{min-width:0}.small{font-size:.82rem}.right .card{padding:15px}
+    @media(max-width:980px){.layout{grid-template-columns:74px minmax(0,1fr);gap:12px}.right{display:none}.nav-label,.brand-block .badge{display:none}.brand-block{padding:0 8px 18px}.nav-item{justify-content:center;padding:12px 6px}.main{padding:18px 14px}}
+    @media(max-width:620px){.layout{display:block;padding:0}.sidebar{position:fixed;z-index:5;left:0;right:0;bottom:0;top:auto;width:100%;height:62px;padding:4px 6px;background:#111625f5;border-top:1px solid var(--line)}.brand-block,.logout-label{display:none}.nav-list{display:flex;justify-content:space-around;align-items:center;width:100%}.nav-item{width:auto;min-width:42px;margin:0;padding:10px 8px}.main{min-height:100vh;padding:14px 12px 80px;border:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-box{padding:24px}}
   </style>
 </head>
 <body>
-  <main>
-    <section class="card" id="authSection" aria-labelledby="title">
+  <section id="authSection" class="auth-wrap">
+    <div class="auth-box">
       <div><span class="brand">🌙 Nocturna</span><span class="badge">+18</span></div>
-      <h1 id="title">Tu espacio después de las doce</h1>
-      <p id="subtitle">Inicia sesión para entrar a la comunidad.</p>
+      <h1 id="authTitle">Tu espacio después de las doce</h1><p id="authSubtitle">Inicia sesión para entrar a la comunidad.</p>
       <div class="notice">Comunidad exclusiva para mayores de 18 años. Al registrarte, confirma que tienes al menos 18 años.</div>
       <form id="authForm">
-        <label for="loginId" id="userLabel">Usuario o correo electrónico</label>
-        <input id="loginId" name="loginId" autocomplete="username" required>
-        <div id="registerFields" class="hidden">
-          <label for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" autocomplete="email">
-          <label for="birthdate">Fecha de nacimiento</label>
-          <input id="birthdate" name="birthdate" type="date" autocomplete="bday">
-        </div>
-        <label for="password">Contraseña</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <p id="error" class="error" role="alert" aria-live="polite"></p>
-        <button id="submitButton" type="submit">Entrar a Nocturna</button>
+        <label id="loginLabel" for="loginId">Usuario o correo electrónico</label><input id="loginId" autocomplete="username" required>
+        <div id="registerFields" class="hidden"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email"><label for="birthdate">Fecha de nacimiento</label><input id="birthdate" type="date" autocomplete="bday"></div>
+        <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required>
+        <p id="authError" class="error" role="alert" aria-live="polite"></p><button id="authButton" class="full" type="submit">Entrar a Nocturna</button>
       </form>
-      <button id="toggleButton" class="secondary" type="button">¿No tienes cuenta? Regístrate</button>
-    </section>
-    <section class="card welcome hidden" id="welcomeSection">
-      <span class="brand">🌙 Nocturna</span><span class="badge">+18</span>
-      <h1>¡Bienvenido, <span id="welcomeName"></span>!</h1>
-      <p>Tu sesión está iniciada. La interfaz de la comunidad requiere que el servidor esté configurado y disponible.</p>
-      <button id="logoutButton" class="secondary" type="button">Cerrar sesión</button>
-    </section>
-    <footer>Nocturna Verificada +18 · Comunidad exclusiva para mayores de edad</footer>
-  </main>
+      <button id="toggleAuth" class="secondary full" type="button">¿No tienes cuenta? Regístrate</button>
+    </div>
+  </section>
+
+  <div id="appSection" class="layout hidden">
+    <aside class="sidebar">
+      <div><div class="brand-block"><span class="brand">🌙 Nocturna</span><span class="badge">+18</span></div>
+        <nav class="nav-list" aria-label="Navegación principal">
+          <button class="nav-item active" data-view="explorar">🌍 <span class="nav-label">Explorar</span></button>
+          <button class="nav-item" data-view="siguiendo">👥 <span class="nav-label">Siguiendo</span></button>
+          <button class="nav-item" data-view="chat">💬 <span class="nav-label">Mensajes</span></button>
+          <button class="nav-item" data-view="notificaciones">🔔 <span class="nav-label">Alertas</span></button>
+          <button class="nav-item" data-view="perfil">👤 <span class="nav-label">Mi Perfil</span></button>
+          <button class="nav-item" data-view="config">⚙️ <span class="nav-label">Ajustes</span></button>
+          <button id="adminNav" class="nav-item hidden" data-view="admin">👑 <span class="nav-label">Admin</span></button>
+        </nav>
+      </div>
+      <button id="logout" class="nav-item secondary"><span>↪</span><span class="nav-label logout-label">Cerrar sesión</span></button>
+    </aside>
+
+    <main class="main">
+      <div id="globalBanner" class="banner hidden"></div>
+      <section id="feedView">
+        <div class="title-row"><h1>Tu comunidad</h1><button id="refreshFeed" class="secondary" type="button">↻ Actualizar</button></div>
+        <div id="storiesSection" class="stories"><div class="story" id="addStory"><div class="ring"><div class="avatar">+</div></div><small>Tu historia</small></div><div id="storiesList" class="row"></div></div>
+        <div class="card composer" id="composerCard"><h2>Comparte algo</h2><form id="postForm"><textarea id="postContent" name="content" maxlength="5000" placeholder="¿Qué quieres compartir?"></textarea><div class="composer-actions"><label class="file-label">📎 Foto / Video<input id="postMedia" name="media" type="file" accept="image/*,video/*"></label><span id="mediaName" class="muted small"></span><button type="submit">Publicar</button></div><p id="postStatus" class="status" aria-live="polite"></p></form></div>
+        <form id="searchForm" class="search"><input id="searchInput" placeholder="Buscar publicaciones o personas" aria-label="Buscar"><button class="secondary" type="submit">Buscar</button></form>
+        <div id="feedStatus" class="status" aria-live="polite"></div><div id="feedList"></div>
+      </section>
+
+      <section id="chatView" class="hidden"><div class="title-row"><h1>💬 Mensajes directos</h1></div><div class="card"><label for="chatUser">Usuario para conversar</label><div class="row"><input id="chatUser" placeholder="Nombre de usuario"><button id="openChat" type="button">Abrir</button></div><p id="chatStatus" class="status" aria-live="polite">Selecciona un usuario para conversar.</p><div id="chatMessages" class="chat-box" aria-live="polite"></div><form id="messageForm" class="row"><input id="messageText" placeholder="Escribe un mensaje" autocomplete="off" required><button type="submit">Enviar</button></form></div></section>
+
+      <section id="notificacionesView" class="hidden"><div class="title-row"><h1>🔔 Actividad reciente</h1><button id="refreshNotifications" class="secondary" type="button">↻</button></div><div id="notificationsList" class="card"><p class="empty">Las notificaciones aparecerán aquí.</p></div></section>
+
+      <section id="profileView" class="hidden"><div class="title-row"><h1>👤 Mi perfil</h1></div><div id="profileCard" class="card"><div class="post-head"><div class="avatar-sm" id="profileAvatar">U</div><div><strong id="profileName">@usuario</strong><p id="profileBio" class="muted">Tu biografía aparecerá aquí.</p></div></div><p class="muted">Comparte publicaciones para que aparezcan en tu perfil.</p></div><div id="profilePosts"></div></section>
+
+      <section id="configView" class="hidden"><div class="title-row"><h1>⚙️ Configuración de mi cuenta</h1></div><div class="card"><p class="muted">Personaliza tu perfil y privacidad en Nocturna.</p><form id="preferencesForm"><label for="bio">Biografía del perfil</label><textarea id="bio" maxlength="500"></textarea><label class="switch-row"><span><strong>Permitir mensajes directos (Chat)</strong><small class="muted">Otros usuarios pueden enviarte mensajes</small></span><input id="allowDms" type="checkbox"></label><label class="switch-row"><span><strong>Perfil privado</strong><small class="muted">Limita quién puede ver tu actividad</small></span><input id="privateProfile" type="checkbox"></label><label for="newPassword">Cambiar contraseña (mín. 6 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="6"><button type="submit">Guardar mis ajustes</button><p id="preferencesStatus" class="status" aria-live="polite"></p></form></div></section>
+
+      <section id="adminView" class="hidden"><div class="title-row"><h1>👑 Panel de administración</h1></div><div class="card"><h2>📊 Resumen de actividad</h2><div class="stats"><div class="stat"><strong>—</strong>👥 Usuarios</div><div class="stat"><strong>—</strong>📝 Posts</div><div class="stat"><strong>—</strong>🎬 Videos</div><div class="stat"><strong>—</strong>⏳ Stories</div><div class="stat"><strong>—</strong>💬 Mensajes</div><div class="stat"><strong id="reportCount">—</strong>🚩 Reportes</div></div><button id="backupButton" class="secondary" type="button">💾 Respaldo cifrado</button><p id="adminStatus" class="status" aria-live="polite"></p></div>
+        <div class="card"><h2>👑 Control de funciones</h2><form id="settingsForm"><label for="announcement">Anuncio global</label><input id="announcement" maxlength="300"><label class="switch-row"><span>Permitir nuevos registros (+18)</span><input id="allowRegistration" type="checkbox"></label><label class="switch-row"><span>Activar Stories 24h</span><input id="enableStories" type="checkbox"></label><label class="switch-row"><span>Activar Chat privado</span><input id="enableChat" type="checkbox"></label><label class="switch-row"><span>Permitir subida de Videos</span><input id="enableVideos" type="checkbox"></label><label class="switch-row"><span>Modo mantenimiento</span><input id="maintenanceMode" type="checkbox"></label><button type="submit">Aplicar cambios</button></form></div>
+        <div class="card"><div class="title-row"><h2>🛡️ Reportes</h2><button id="loadReports" class="secondary" type="button">↻</button></div><div id="reportsList"><p class="muted">Carga los reportes para revisarlos.</p></div></div>
+      </section>
+      <p id="appStatus" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <aside class="right"><div class="card"><div class="brand">🌙 Nocturna</div><p class="muted small">Comunidad exclusiva para mayores de edad.</p></div><div class="card"><strong id="rightUsername">@usuario</strong><p class="muted small">Configura tus preferencias desde Ajustes.</p></div><div class="card"><p class="muted small">Usa la función de reportes para ayudar a mantener una comunidad segura.</p></div></aside>
+  </div>
+
   <script>
-    const form = document.getElementById('authForm');
-    const errorBox = document.getElementById('error');
-    const registerFields = document.getElementById('registerFields');
     let isRegister = false;
+    let token = localStorage.getItem('token');
+    let username = localStorage.getItem('username');
+    let isAdmin = localStorage.getItem('is_admin') === '1';
+    let currentChatUser = '';
+    let siteSettings = {};
+    const $ = id => document.getElementById(id);
+    const api = async (path, options = {}) => {
+      const headers = new Headers(options.headers || {});
+      if (token) headers.set('Authorization', token);
+      const response = await fetch(path, {...options, headers});
+      const type = response.headers.get('content-type') || '';
+      const data = type.includes('application/json') ? await response.json() : await response.text();
+      if (!response.ok) throw new Error(data && data.error ? data.error : `Solicitud fallida (${response.status}).`);
+      return data;
+    };
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const showStatus = (id, message, isError = false) => { const el = $(id); if (el) { el.textContent = message; el.style.color = isError ? '#fca5a5' : ''; } };
 
     function setLoggedIn(name) {
-      document.getElementById('authSection').classList.add('hidden');
-      document.getElementById('welcomeSection').classList.remove('hidden');
-      document.getElementById('welcomeName').textContent = name;
+      username = name;
+      $('authSection').classList.add('hidden');
+      $('appSection').classList.remove('hidden');
+      $('profileName').textContent = `@${name}`;
+      $('rightUsername').textContent = `@${name}`;
+      $('profileAvatar').textContent = name.charAt(0).toUpperCase();
+      $('adminNav').classList.toggle('hidden', !isAdmin);
     }
+    function logout() { localStorage.removeItem('token'); localStorage.removeItem('username'); localStorage.removeItem('is_admin'); location.reload(); }
 
-    const savedToken = localStorage.getItem('token');
-    const savedName = localStorage.getItem('username');
-    if (savedToken && savedName) setLoggedIn(savedName);
-
-    document.getElementById('toggleButton').addEventListener('click', () => {
+    $('toggleAuth').addEventListener('click', () => {
       isRegister = !isRegister;
-      registerFields.classList.toggle('hidden', !isRegister);
-      document.getElementById('subtitle').textContent = isRegister ? 'Crea tu cuenta (solo mayores de 18 años).' : 'Inicia sesión para entrar a la comunidad.';
-      document.getElementById('userLabel').textContent = isRegister ? 'Elige un nombre de usuario' : 'Usuario o correo electrónico';
-      document.getElementById('submitButton').textContent = isRegister ? 'Verificar edad y registrarse' : 'Entrar a Nocturna';
-      document.getElementById('toggleButton').textContent = isRegister ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate';
-      document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
-      errorBox.textContent = '';
-      errorBox.style.color = '#fca5a5';
+      $('registerFields').classList.toggle('hidden', !isRegister);
+      $('authTitle').textContent = isRegister ? 'Crea tu cuenta' : 'Tu espacio después de las doce';
+      $('authSubtitle').textContent = isRegister ? 'Registro exclusivo para mayores de 18 años.' : 'Inicia sesión para entrar a la comunidad.';
+      $('loginLabel').textContent = isRegister ? 'Elige un nombre de usuario' : 'Usuario o correo electrónico';
+      $('authButton').textContent = isRegister ? 'Verificar edad y registrarse' : 'Entrar a Nocturna';
+      $('toggleAuth').textContent = isRegister ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate';
+      $('password').autocomplete = isRegister ? 'new-password' : 'current-password';
+      $('authError').textContent = '';
     });
-
-    form.addEventListener('submit', async (event) => {
+    $('authForm').addEventListener('submit', async event => {
       event.preventDefault();
-      errorBox.textContent = '';
-      const button = document.getElementById('submitButton');
-      button.disabled = true;
+      const button = $('authButton'); button.disabled = true; showStatus('authError', '');
+      const body = isRegister
+        ? {username: $('loginId').value.trim(), email: $('email').value.trim(), password: $('password').value, birthdate: $('birthdate').value}
+        : {loginId: $('loginId').value.trim(), password: $('password').value};
       try {
-        const body = isRegister
-          ? { username: document.getElementById('loginId').value.trim(), email: document.getElementById('email').value.trim(), password: document.getElementById('password').value, birthdate: document.getElementById('birthdate').value }
-          : { loginId: document.getElementById('loginId').value.trim(), password: document.getElementById('password').value };
         if (isRegister && (!body.email || !body.birthdate)) throw new Error('Completa el correo y la fecha de nacimiento.');
-        const response = await fetch(isRegister ? '/api/register' : '/api/login', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'No se pudo completar la solicitud.');
-        if (isRegister) {
-          const message = data.message || 'Registro completado. Ya puedes iniciar sesión.';
-          document.getElementById('toggleButton').click();
-          errorBox.style.color = '#86efac';
-          errorBox.textContent = message;
-        } else {
-          localStorage.setItem('token', data.token);
-          localStorage.setItem('username', data.username);
-          localStorage.setItem('is_admin', String(data.is_admin));
-          setLoggedIn(data.username);
-        }
-      } catch (error) {
-        errorBox.style.color = '#fca5a5';
-        errorBox.textContent = error.message || 'No se pudo conectar con el servidor.';
-      } finally {
-        button.disabled = false;
-      }
+        const data = await api(isRegister ? '/api/register' : '/api/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        if (isRegister) { $('toggleAuth').click(); showStatus('authError', data.message || 'Registro completado. Ya puedes iniciar sesión.'); $('authError').style.color = '#86efac'; }
+        else { token = data.token; isAdmin = Number(data.is_admin) === 1; localStorage.setItem('token', token); localStorage.setItem('username', data.username); localStorage.setItem('is_admin', String(data.is_admin)); setLoggedIn(data.username); startApp(); }
+      } catch (error) { showStatus('authError', error.message || 'No se pudo conectar con el servidor.', true); }
+      finally { button.disabled = false; }
     });
+    $('logout').addEventListener('click', logout);
+    $('postMedia').addEventListener('change', event => { $('mediaName').textContent = event.target.files[0]?.name || ''; });
+    document.querySelectorAll('.nav-item[data-view]').forEach(button => button.addEventListener('click', () => changeView(button.dataset.view)));
+    $('refreshFeed').addEventListener('click', () => loadFeed());
+    $('searchForm').addEventListener('submit', event => { event.preventDefault(); loadFeed('explore', $('searchInput').value.trim()); });
 
-    document.getElementById('logoutButton').addEventListener('click', () => {
-      localStorage.removeItem('token');
-      localStorage.removeItem('username');
-      localStorage.removeItem('is_admin');
-      location.reload();
+    function changeView(view) {
+      ['feedView','chatView','notificacionesView','profileView','configView','adminView'].forEach(id => $(id).classList.add('hidden'));
+      document.querySelectorAll('.nav-item[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
+      const target = ({explorar:'feedView',siguiendo:'feedView',chat:'chatView',notificaciones:'notificacionesView',perfil:'profileView',config:'configView',admin:'adminView'})[view];
+      if (target) $(target).classList.remove('hidden');
+      if (view === 'explorar' || view === 'siguiendo') loadFeed(view === 'siguiendo' ? 'following' : 'explore');
+      if (view === 'notificaciones') loadNotifications();
+      if (view === 'config') loadPreferences();
+      if (view === 'perfil') loadProfile();
+      if (view === 'admin' && isAdmin) loadReports();
+    }
+    async function startApp() {
+      setLoggedIn(username || '');
+      try { siteSettings = await api('/api/settings'); applySettings(); } catch (error) { showStatus('appStatus', `No se pudo cargar la configuración: ${error.message}`, true); }
+      loadFeed(); loadStories();
+    }
+    function applySettings() {
+      const banner = $('globalBanner');
+      if (siteSettings.site_announcement) { banner.textContent = `📢 ${siteSettings.site_announcement}`; banner.classList.remove('hidden'); } else banner.classList.add('hidden');
+      $('storiesSection').classList.toggle('hidden', siteSettings.enable_stories === '0' && !isAdmin);
+    }
+    async function loadFeed(feedType = 'explore', search = '') {
+      const params = new URLSearchParams({feedType}); if (search) params.set('search', search);
+      showStatus('feedStatus', 'Cargando publicaciones…');
+      try {
+        const posts = await api(`/api/posts?${params}`);
+        const list = $('feedList'); list.replaceChildren();
+        (Array.isArray(posts) ? posts : []).forEach(post => {
+          const card = document.createElement('article'); card.className = 'card';
+          const header = document.createElement('div'); header.className = 'post-head';
+          const avatar = document.createElement('div'); avatar.className = 'avatar-sm'; avatar.textContent = (post.username || 'U').charAt(0).toUpperCase();
+          const name = document.createElement('strong'); name.textContent = `@${post.username || 'usuario'}`;
+          header.append(avatar, name); card.append(header);
+          if (post.content) { const content = document.createElement('p'); content.className = 'post-body'; content.textContent = post.content; card.append(content); }
+          if (post.media_url) {
+            let media;
+            if (post.media_type === 'video') { media = document.createElement('video'); media.controls = true; }
+            else { media = document.createElement('img'); media.alt = 'Contenido compartido'; }
+            media.className = 'post-media'; media.src = post.media_url; card.append(media);
+          }
+          const date = document.createElement('small'); date.className = 'muted'; date.textContent = post.created_at || ''; card.append(date); list.append(card);
+        });
+        showStatus('feedStatus', posts?.length ? '' : 'Todavía no hay publicaciones.');
+      } catch (error) { showStatus('feedStatus', `No se pudo cargar el feed: ${error.message}`, true); }
+    }
+    $('postForm').addEventListener('submit', async event => {
+      event.preventDefault(); const button = event.submitter; if (button) button.disabled = true;
+      const formData = new FormData(); formData.append('content', $('postContent').value.trim());
+      if ($('postMedia').files[0]) formData.append('media', $('postMedia').files[0]);
+      try { await api('/api/posts', {method:'POST',body:formData}); $('postContent').value=''; $('postMedia').value=''; $('mediaName').textContent=''; showStatus('postStatus','Publicación compartida.'); await loadFeed(); }
+      catch (error) { showStatus('postStatus',`No se pudo publicar: ${error.message}`,true); }
+      finally { if (button) button.disabled = false; }
     });
+    async function loadStories() {
+      try {
+        const stories = await api('/api/stories'); const list = $('storiesList'); list.replaceChildren();
+        (Array.isArray(stories) ? stories : []).forEach(story => { const item = document.createElement('div'); item.className='story'; const ring=document.createElement('div');ring.className='ring';const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=(story.username||'U').charAt(0).toUpperCase();ring.append(avatar);const label=document.createElement('small');label.textContent=story.username||'usuario';item.append(ring,label);list.append(item); });
+      } catch { /* Stories are optional until the API is configured. */ }
+    }
+    $('addStory').addEventListener('click', () => showStatus('appStatus','La publicación de historias requiere que el servidor implemente esa función.'));
+    async function loadPreferences() {
+      showStatus('preferencesStatus','Cargando…');
+      try { const data=await api('/api/me/preferences'); $('bio').value=data.bio||''; $('allowDms').checked=!!data.allow_dms; $('privateProfile').checked=!!data.private_profile; showStatus('preferencesStatus',''); }
+      catch(error){showStatus('preferencesStatus',`No se pudieron cargar los ajustes: ${error.message}`,true);}
+    }
+    $('preferencesForm').addEventListener('submit',async event=>{
+      event.preventDefault(); const password=$('newPassword').value;
+      if(password && password.trim().length<6){showStatus('preferencesStatus','La contraseña debe tener al menos 6 caracteres.',true);return;}
+      try { await api('/api/me/preferences',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bio:$('bio').value,allow_dms:$('allowDms').checked,private_profile:$('privateProfile').checked,new_password:password})}); $('newPassword').value=''; showStatus('preferencesStatus','Ajustes guardados.'); }
+      catch(error){showStatus('preferencesStatus',`No se pudieron guardar los ajustes: ${error.message}`,true);}
+    });
+    async function loadProfile(){
+      $('profileName').textContent=`@${username}`; $('profileAvatar').textContent=(username||'U').charAt(0).toUpperCase();
+      try { const profile=await api(`/api/users/${encodeURIComponent(username)}`); $('profileBio').textContent=profile.bio||'Sin biografía'; }
+      catch(error){$('profileBio').textContent=error.message;}
+      $('profilePosts').replaceChildren();
+    }
+    async function loadNotifications(){
+      const list=$('notificationsList'); list.replaceChildren();
+      try { const rows=await api('/api/notifications'); (Array.isArray(rows)?rows:[]).forEach(item=>{const p=document.createElement('p');p.className='list-item';p.textContent=item.message||'';list.append(p);}); if(!list.children.length) list.textContent='No tienes actividad reciente.'; }
+      catch(error){list.textContent=`No se pudieron cargar las notificaciones: ${error.message}`;}
+    }
+    $('refreshNotifications').addEventListener('click',loadNotifications);
+    $('openChat').addEventListener('click',()=>{currentChatUser=$('chatUser').value.trim(); $('chatMessages').replaceChildren(); showStatus('chatStatus',currentChatUser?`Conversación con @${currentChatUser}. La carga de mensajes requiere la ruta correspondiente en el servidor.`:'Escribe un usuario para abrir una conversación.',!currentChatUser);});
+    $('messageForm').addEventListener('submit',event=>{event.preventDefault(); if(!currentChatUser){showStatus('chatStatus','Selecciona un usuario antes de enviar mensajes.',true);return;} showStatus('chatStatus','El envío de mensajes requiere que el servidor implemente esa ruta.',true);});
+    async function loadReports(){
+      if(!isAdmin)return; const list=$('reportsList'); list.replaceChildren();
+      try { const rows=await api('/api/admin/reports'); $('reportCount').textContent=String(rows.length); rows.forEach(report=>{const item=document.createElement('div');item.className='list-item';item.textContent=`Publicación #${report.post_id??'—'} · Reportó @${report.reporter_username||'usuario'} · ${report.reason||'Sin motivo'}`;list.append(item);}); if(!list.children.length)list.textContent='No hay reportes pendientes.'; }
+      catch(error){list.textContent=`No se pudieron cargar los reportes: ${error.message}`;}
+    }
+    $('loadReports').addEventListener('click',loadReports);
+    $('settingsForm').addEventListener('submit',async event=>{
+      event.preventDefault(); if(!isAdmin)return;
+      const settings={site_announcement:$('announcement').value,allow_registration:$('allowRegistration').checked?'1':'0',enable_stories:$('enableStories').checked?'1':'0',enable_chat:$('enableChat').checked?'1':'0',enable_videos:$('enableVideos').checked?'1':'0',maintenance_mode:$('maintenanceMode').checked?'1':'0'};
+      try{await api('/api/admin/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings)});siteSettings={...siteSettings,...settings};applySettings();showStatus('adminStatus','Configuración actualizada.');}
+      catch(error){showStatus('adminStatus',`No se pudo actualizar: ${error.message}`,true);}
+    });
+    $('backupButton').addEventListener('click',async()=>{
+      try{const response=await fetch('/api/admin/backup',{headers:{Authorization:token}});if(!response.ok){const data=await response.json();throw new Error(data.error||`Solicitud fallida (${response.status}).`);}const blob=await response.blob();const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='nocturna-backup.enc';link.click();URL.revokeObjectURL(url);showStatus('adminStatus','Respaldo descargado.');}
+      catch(error){showStatus('adminStatus',`No se pudo descargar el respaldo: ${error.message}`,true);}
+    });
+    if(token && username) { setLoggedIn(username); startApp(); }
   </script>
 </body>
 </html>
