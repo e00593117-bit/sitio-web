@@ -68,11 +68,11 @@
       registerFields.classList.toggle('hidden', !isRegister);
       document.getElementById('subtitle').textContent = isRegister ? 'Crea tu cuenta (solo mayores de 18 años).' : 'Inicia sesión para entrar a la comunidad.';
       document.getElementById('userLabel').textContent = isRegister ? 'Elige un nombre de usuario' : 'Usuario o correo electrónico';
-      document.getElementById('loginId').autocomplete = isRegister ? 'username' : 'username';
       document.getElementById('submitButton').textContent = isRegister ? 'Verificar edad y registrarse' : 'Entrar a Nocturna';
       document.getElementById('toggleButton').textContent = isRegister ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate';
       document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
       errorBox.textContent = '';
+      errorBox.style.color = '#fca5a5';
     });
 
     form.addEventListener('submit', async (event) => {
@@ -91,10 +91,10 @@
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'No se pudo completar la solicitud.');
         if (isRegister) {
-          errorBox.textContent = data.message || 'Registro completado. Ya puedes iniciar sesión.';
-          errorBox.style.color = '#86efac';
-          isRegister = false;
+          const message = data.message || 'Registro completado. Ya puedes iniciar sesión.';
           document.getElementById('toggleButton').click();
+          errorBox.style.color = '#86efac';
+          errorBox.textContent = message;
         } else {
           localStorage.setItem('token', data.token);
           localStorage.setItem('username', data.username);
